@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Courier+Prime:wght@700&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:wght@900&family=Ultra&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, festivo y con guasa; un cumpleaños que se convierte en viaje
+   IDEA: collage de cumpleaños (letras recortadas, velas 2 y 6 que se vuelven globos de plata), un sobre lacrado y dos billetes bajo una lámina plateada
+   PICTURE: la tarta con las velas encendidas; luego el sobre; al final, Roma dibujada a línea
+   COLOUR and TYPE: crema y granate, oro viejo y plata · Pinyon Script, Cormorant Garamond, Inter, Fredoka
+   LAYOUT: una columna centrada que se cuenta con el scroll */
+:root{color-scheme:light;--bg:#f6efe3;--ink:#7a1f1a;--deep:#5a1410;--paper:#fffdf8;--soft:#9b5d53;--gold:#c08f34;--line:#e3d5bf;--muted:#8a7f74}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button{font:inherit}
+.down{display:grid;justify-items:center;gap:4px;font:italic 20px "Cormorant Garamond",serif;color:var(--soft)}
+.down svg{width:24px;height:24px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></symbol>
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M3 21V9a9 9 0 0 1 18 0v12h-5v-8a4 4 0 0 0-8 0v8z" fill="currentColor"/></symbol>
+    <symbol id="colo" viewBox="0 0 200 92"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 90V30l110-8v-8h82v76M4 50h192M4 70h192M2 90h196"/><path d="M12 90v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12"/><path d="M12 70v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12m10 0v-12a6 6 0 0 1 12 0v12"/><path d="M12 50v-10a6 6 0 0 1 12 0v10m10 0v-10a6 6 0 0 1 12 0v10m10 0v-10a6 6 0 0 1 12 0v10m10 0v-10a6 6 0 0 1 12 0v10m30 0v-10a6 6 0 0 1 12 0v10m10 0v-10a6 6 0 0 1 12 0v10m10 0v-10a6 6 0 0 1 12 0v10"/></g></symbol>
+    <symbol id="balloon" viewBox="0 0 60 120"><path d="M30 2C14 2 4 16 4 33c0 21 17 37 26 41 9-4 26-20 26-41C56 16 46 2 30 2z" fill="currentColor"/><path d="M26 73l4 7 4-7z" fill="currentColor"/><path d="M30 80c-7 8 7 14 0 22s5 10 0 17" stroke="#9b5d53" stroke-width="1.2" fill="none"/><ellipse cx="19" cy="22" rx="5" ry="10" transform="rotate(-22 19 22)" fill="#fff" opacity=".4"/></symbol>
+  </defs>
+</svg>
+
+<!-- 1 · Cumpleaños -->
+<style>
+.bday img{display:block;max-width:100%;height:auto}
+.bday{position:relative;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:6px;padding:56px 12px 36px;text-align:center;overflow:hidden}
+.ransom{position:relative;z-index:5;display:grid;justify-items:center;gap:8px;margin:0;font-weight:400}
+.row{display:flex;flex-wrap:nowrap;justify-content:center;gap:3px}
+.rw{display:inline-block;filter:drop-shadow(0 2px 1.5px #00000040);cursor:pointer;opacity:0;animation:drop .55s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i) * 70ms + .15s)}
+.rl{display:grid;place-items:center;width:var(--w);height:calc(var(--w) * 1.22);font-size:calc(var(--w) * .82);line-height:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.rl.o{-webkit-text-stroke:1.6px #1d1b1b}
+.row.big .rw{--w:clamp(46px,13vw,68px)}
+.row.small .rw{--w:clamp(29px,8.4vw,46px)}
+.rw.wig .rl{transform:rotate(calc(var(--r) * -2)) scale(1.15)}
+@keyframes drop{0%{opacity:0;transform:translateY(-40px) rotate(-25deg) scale(1.4)}100%{opacity:1;transform:none}}
+.hat{position:absolute;right:calc(50% - clamp(130px,36vw,190px));top:-40px;width:clamp(38px,10vw,52px);transform:rotate(18deg);z-index:6;filter:drop-shadow(0 3px 3px #0003);opacity:0;animation:hatdrop .6s cubic-bezier(.2,1.5,.4,1) 1.3s forwards}
+@keyframes hatdrop{0%{opacity:0;transform:translateY(-40px) rotate(-10deg) scale(1.4)}100%{opacity:1;transform:rotate(18deg)}}
+
+.scene{position:relative;z-index:2;width:min(100%,460px);aspect-ratio:390/540;cursor:pointer;outline:none;touch-action:manipulation}
+.scene:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.sk{position:absolute;filter:drop-shadow(0 6px 8px #5a141026)}
+.sk img{width:100%}
+.s-hearts{left:0;top:0;width:25%;animation:hbob 4s ease-in-out infinite;transform-origin:50% 100%}
+.s-disco{right:1%;top:0;width:23%;animation:sway 5s ease-in-out infinite}
+.s-star3d{right:3%;top:30%;width:17%;animation:tw 3.6s ease-in-out infinite}
+.s-silver{left:2%;top:36%;width:17%;animation:tw 4.2s ease-in-out -1s infinite}
+.s-gran1{right:24%;top:21%;width:9%;animation:tw 3s ease-in-out -2s infinite}
+.s-gran2{left:22%;top:27%;width:8%;animation:tw 3.4s ease-in-out -.5s infinite}
+.s-red1{left:42%;bottom:2%;width:15%;animation:tw 3.8s ease-in-out -1.5s infinite}
+.s-red2{right:7%;top:47%;width:13%;animation:tw 4s ease-in-out -2.5s infinite}
+.s-osoL{left:-3%;bottom:0;width:41%;transform:rotate(-7deg);transform-origin:50% 100%;z-index:3;animation:peekL 4.5s ease-in-out infinite}
+.s-osoR{right:-3%;bottom:0;width:41%;transform:rotate(7deg);transform-origin:50% 100%;z-index:3;animation:peekR 4.5s ease-in-out -2.2s infinite}
+@keyframes hbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes tw{50%{transform:rotate(14deg) scale(1.12)}}
+@keyframes peekL{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-3deg) translateY(-5px)}}
+@keyframes peekR{0%,100%{transform:rotate(7deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+.spark{position:absolute;width:16px;height:16px;color:#fff;filter:drop-shadow(0 0 3px #fff);animation:spark 2s ease-in-out infinite}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+.cand{position:absolute;left:50%;top:15%;width:52%;transform:translateX(-50%);z-index:2;transition:opacity .5s,transform .5s}
+.cand svg{width:100%;height:auto;overflow:visible;display:block}
+.scene.morph .cand{opacity:0;transform:translateX(-50%) scale(.6)}
+.num{font:700 132px "Fredoka",system-ui,sans-serif;fill:url(#cg);stroke:#fffaf0;stroke-width:7;paint-order:stroke;text-anchor:middle}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .16s ease-in-out infinite alternate}
+.cnd:nth-of-type(2) .fl{animation-duration:.19s}
+@keyframes flick{0%{transform:scale(1,1) skewX(-3deg)}100%{transform:scale(.9,1.1) skewX(3deg)}}
+.cnd.out .fl{animation:blowout .6s ease-in forwards}
+@keyframes blowout{0%{transform:none;opacity:1}45%{transform:skewX(-32deg) scale(.95,.55);opacity:1}100%{transform:skewX(-40deg) scale(0);opacity:0}}
+.gust path{fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:0}
+.cnd.out .gust path{animation:gust .7s ease-out forwards}
+.cnd.out .gust path:nth-child(2){animation-delay:.06s}.cnd.out .gust path:nth-child(3){animation-delay:.12s}
+@keyframes gust{0%{opacity:0;stroke-dashoffset:60}30%{opacity:.9}100%{opacity:0;stroke-dashoffset:-60}}
+.smoke{opacity:0;stroke-dasharray:90;stroke-dashoffset:90;transform-box:fill-box}
+.cnd.out .smoke{animation:smoke 2.6s ease-out .35s forwards}
+@keyframes smoke{0%{opacity:.8;stroke-dashoffset:90;transform:translateY(0)}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-40px)}}
+.ember{opacity:0;transform-box:fill-box}
+.cnd.out .ember{animation:ember 1.1s ease-out .2s forwards}
+.cnd.out .ember:nth-of-type(2){animation-name:ember2}.cnd.out .ember:nth-of-type(3){animation-name:ember3}
+@keyframes ember{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(22px,-46px)}}
+@keyframes ember2{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(34px,-24px)}}
+@keyframes ember3{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(10px,-62px)}}
+
+.foilw{position:absolute;left:50%;top:5%;width:66%;transform:translateX(-50%);z-index:2;pointer-events:none}
+.foilw[hidden]{display:none}
+.foil{width:100%;height:auto;overflow:visible;display:block;animation:inflate 1.1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes inflate{0%{transform:translateY(60px) scale(.35);opacity:0}100%{transform:none;opacity:1}}
+.bb{animation:bal 3s ease-in-out infinite}.bb2{animation-duration:3.6s;animation-delay:-1.2s}
+@keyframes bal{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.fd{font:700 210px "Fredoka",system-ui,sans-serif;text-anchor:middle}
+.anz{position:absolute;left:50%;top:47%;z-index:4;padding:6px 18px 10px;background:#efe2cb;color:var(--red);font:700 clamp(34px,9.5vw,50px)/1 "Caveat",cursive;transform:translateX(-50%) rotate(-6deg);clip-path:polygon(2% 10%,25% 0,52% 7%,78% 0,99% 9%,97% 55%,100% 94%,72% 100%,46% 93%,20% 100%,0 88%,3% 48%);filter:drop-shadow(0 2px 2px #0003);animation:stamp .6s cubic-bezier(.2,1.6,.4,1) .8s both}
+.anz[hidden]{display:none}
+@keyframes stamp{0%{transform:translateX(-50%) scale(0) rotate(-20deg)}100%{transform:translateX(-50%) rotate(-6deg)}}
+.tip{position:relative;z-index:3;margin:4px 0 0;font:italic 500 21px "Cormorant Garamond",serif;color:var(--soft);min-height:1.5em}
+.bday .down{position:relative;z-index:3;opacity:0;transition:opacity .8s 1.6s}
+.bday.done .down{opacity:1}
+</style>
+
+<header class="bday" id="bday">
+  <h1 class="ransom" id="ransom" aria-label="Feliz cumpleaños"><span class="row big"></span><span class="row small"></span><img class="hat" src="gorro.webp" alt="" width="170" height="253"></h1>
+
+  <div class="scene" id="scene" role="button" tabindex="0" aria-label="Soplar las velas del 26">
+    <div class="sk s-hearts"><img src="corazones.webp" alt="" width="215" height="307"></div>
+    <div class="sk s-disco"><img src="disco.webp" alt="" width="230" height="235"></div>
+    <svg class="spark" style="right:6%;top:3%" viewBox="0 0 24 24"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" fill="currentColor"/></svg>
+    <svg class="spark" style="right:21%;top:14%;animation-delay:-1s" viewBox="0 0 24 24"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" fill="currentColor"/></svg>
+    <div class="sk s-star3d"><img src="estrella_3d.webp" alt="" width="200" height="203"></div>
+    <div class="sk s-silver"><img src="estrella_plata.webp" alt="" width="200" height="211"></div>
+    <div class="sk s-gran1"><img src="estrella_granate1.webp" alt="" width="130" height="124"></div>
+    <div class="sk s-gran2"><img src="estrella_granate2.webp" alt="" width="130" height="124"></div>
+    <div class="sk s-red2"><img src="estrella_roja2.webp" alt="" width="150" height="144"></div>
+    <div class="sk s-red1"><img src="estrella_roja1.webp" alt="" width="150" height="143"></div>
+
+    <div class="cand">
+      <svg viewBox="0 0 210 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8f"/><stop offset="1" stop-color="#c8922f"/></linearGradient>
+          <radialGradient id="fg" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7b2e"/></radialGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffc95c" stop-opacity=".7"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="105" cy="214" rx="90" ry="6" fill="#5a141022"/>
+        <g class="cnd">
+          <text class="num" x="62" y="210">2</text>
+          <line x1="62" y1="117" x2="62" y2="101" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(62 101)"><g class="fl"><circle cy="-14" r="26" fill="url(#glow)"/><path d="M0-32C8-19 11-10 11-3a11 11 0 0 1-22 0C-11-10-8-19 0-32z" fill="url(#fg)"/></g></g>
+          <g class="gust" transform="translate(62 88)"><path d="M-74-8q22-12 48-4"/><path d="M-80 4q26-8 54 0"/><path d="M-70 14q20-6 42 2"/></g>
+          <g transform="translate(62 95)"><path class="smoke" d="M0 0c-7-10 7-16 0-26s7-16 0-28" fill="none" stroke="#b89a92" stroke-width="3" stroke-linecap="round"/><circle class="ember" r="2.4" fill="#ffb347"/><circle class="ember" r="2" fill="#ffd166"/><circle class="ember" r="1.8" fill="#ff7b2e"/></g>
+        </g>
+        <g class="cnd">
+          <text class="num" x="148" y="210">6</text>
+          <line x1="148" y1="117" x2="148" y2="101" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(148 101)"><g class="fl"><circle cy="-14" r="26" fill="url(#glow)"/><path d="M0-32C8-19 11-10 11-3a11 11 0 0 1-22 0C-11-10-8-19 0-32z" fill="url(#fg)"/></g></g>
+          <g class="gust" transform="translate(148 88)"><path d="M-74-8q22-12 48-4"/><path d="M-80 4q26-8 54 0"/><path d="M-70 14q20-6 42 2"/></g>
+          <g transform="translate(148 95)"><path class="smoke" d="M0 0c-7-10 7-16 0-26s7-16 0-28" fill="none" stroke="#b89a92" stroke-width="3" stroke-linecap="round"/><circle class="ember" r="2.4" fill="#ffb347"/><circle class="ember" r="2" fill="#ffd166"/><circle class="ember" r="1.8" fill="#ff7b2e"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="foilw" id="foilw" hidden>
+      <svg class="foil" viewBox="0 0 330 300" aria-label="26">
+        <defs>
+          <linearGradient id="sv" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#c4c9d0"/><stop offset=".4" stop-color="#f6f7f9"/><stop offset=".6" stop-color="#8f959d"/><stop offset=".8" stop-color="#e3e6ea"/><stop offset="1" stop-color="#7d838b"/></linearGradient>
+          <filter id="puff" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+            <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+            <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+            <feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+            <feSpecularLighting in="b" surfaceScale="9" specularConstant="1.4" specularExponent="30" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+            <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+            <feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1" result="lit"/>
+            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#3a3f46" flood-opacity=".3"/>
+          </filter>
+        </defs>
+        <g transform="translate(98 0)"><g class="bb">
+          <path d="M1 194c-12 20 12 30 0 50s10 30 -8 56" fill="none" stroke="#9aa0a8" stroke-width="1.6"/>
+          <path d="M-7 186h14l-7 10z" fill="#a6abb2"/>
+          <text class="fd" x="0" y="186" fill="url(#sv)" filter="url(#puff)">2</text>
+        </g></g>
+        <g transform="translate(232 0)"><g class="bb bb2">
+          <path d="M-1 194c12 20-12 30 0 50s-10 30 8 56" fill="none" stroke="#9aa0a8" stroke-width="1.6"/>
+          <path d="M-7 186h14l-7 10z" fill="#a6abb2"/>
+          <text class="fd" x="0" y="186" fill="url(#sv)" filter="url(#puff)">6</text>
+        </g></g>
+      </svg>
+    </div>
+    <div class="anz" id="anz" hidden>añazos</div>
+
+    <div class="sk s-osoL"><img src="oso_izq.webp" alt="Osito con gorro dorado" width="360" height="582"></div>
+    <div class="sk s-osoR"><img src="oso_der.webp" alt="Osito con gorro de rayas" width="360" height="579"></div>
+  </div>
+
+  <p class="tip" id="tip">toca las velas del 26 para soplarlas</p>
+  <div class="down"><span>y ahora baja</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+</header>
+
+<!-- 2 · El sobre, solo -->
+<style>
+.envsec{min-height:100svh;display:grid;place-items:center;padding:60px 16px 16px}
+.env{position:relative;width:min(84vw,390px);aspect-ratio:3/2;perspective:1000px;cursor:pointer;outline:none}
+.env:focus-visible{outline:2px solid var(--ink);outline-offset:12px;border-radius:8px}
+.env>*{position:absolute}
+.e-back{inset:0;background:#e2cfb2;border-radius:4px;box-shadow:0 40px 60px -32px #5a141066,0 2px 6px #0000000f}
+.e-letter{left:6%;right:6%;top:6%;height:88%;background:#fff;border-radius:3px;z-index:1;display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 4px #0002;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .55s}
+.e-letter span{padding:0 8%;text-align:center;font-family:"Pinyon Script",cursive;font-size:clamp(24px,6vw,34px);line-height:1.15;text-wrap:balance;transform:translateY(-30%)}
+.e-front{inset:0;z-index:2;border-radius:4px;background:linear-gradient(165deg,#f4ebdc,#e6d6bd);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.e-flap{left:0;right:0;top:0;height:60%;z-index:3;background:linear-gradient(#efe4d1,#ddcaac);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s ease,z-index 0s .4s}
+.seal{left:50%;top:60%;z-index:4;width:74px;height:74px;margin:-37px 0 0 -37px;animation:beat 1.8s ease-in-out infinite;transition:transform .5s,opacity .5s;filter:drop-shadow(0 5px 6px #0005)}
+@keyframes beat{50%{transform:scale(1.07)}}
+.env.open .e-flap{transform:rotateX(180deg);z-index:0}
+.env.open .e-letter{transform:translateY(-58%)}
+.env.open .seal{animation:none;transform:scale(1.5) rotate(-20deg);opacity:0}
+</style>
+<section class="envsec" id="envsec">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir el sobre">
+    <div class="e-back"></div>
+    <div class="e-letter"><span>Mi coincidencia favorita</span></div>
+    <div class="e-front"></div>
+    <div class="e-flap"></div>
+    <svg class="seal" viewBox="0 0 72 72" aria-hidden="true">
+      <defs><radialGradient id="wax" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#b13b2e"/><stop offset=".6" stop-color="#7a1f1a"/><stop offset="1" stop-color="#4f100c"/></radialGradient></defs>
+      <path id="waxp" fill="url(#wax)"/>
+      <circle cx="36" cy="36" r="21" fill="none" stroke="#5a120e" stroke-width="2" opacity=".7"/>
+      <circle cx="36" cy="36" r="21.8" fill="none" stroke="#ffffff" stroke-width=".8" opacity=".18"/>
+      <text x="36" y="37" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="36" fill="#4a0d0a">I</text>
+      <text x="36.6" y="37.8" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="36" fill="none" stroke="#ffffff" stroke-width=".7" opacity=".3">I</text>
+    </svg>
+  </div>
+</section>
+
+<div class="rest" id="rest" hidden>
+
+<!-- 3 · La carta -->
+<style>
+.carta{display:grid;justify-items:center;gap:44px;padding-block:72px}
+.paper{width:min(100%,580px);background:var(--paper);color:#2b1a17;border:1px solid var(--line);border-radius:4px;padding:clamp(30px,7vw,60px);box-shadow:0 34px 60px -38px #5a141066;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,5vw,23px);line-height:1.55}
+.paper p{margin:0 0 .8em}
+.paper .ttl{margin:0 0 .5em;text-align:center;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(38px,9.5vw,54px);line-height:1.1;color:var(--ink);text-wrap:balance}
+.paper .firma{text-align:right;margin:1em 0 0;line-height:1.2;color:var(--ink)}
+.paper .firma span{display:block;font-family:"Pinyon Script",cursive;font-size:clamp(40px,9.5vw,52px)}
+.rise{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.rise.in{opacity:1;transform:none}
+</style>
+<section class="band carta" id="carta">
+  <article class="paper rise">
+    <h2 class="ttl">Mi coincidencia favorita.</h2>
+    <p>Dicen que la vida está hecha de casualidades, y qué suerte la mía haber coincidido contigo. No te busqué, ni siquiera eras parte de mis planes, pero llegaste cuando menos lo esperaba y, sin darme cuenta, acabaste convirtiéndote en una parte fundamental de mi vida.</p>
+    <p>Me gusta quién soy cuando estoy contigo y cómo, sin darte cuenta, me haces querer ser mejor persona cada día. Me gusta cómo nos entendemos, cómo nos reímos de cualquier tontería y cómo consigues que hasta los días más normales sean especiales.</p>
+    <p>Gracias por cuidarme, por apoyarme, por estar presente tanto en los buenos momentos como en los no tan buenos y por hacer que todo sea un poquito más fácil.</p>
+    <p>Me hace mucha ilusión todo lo que estamos construyendo juntos y, sobre todo, pensar en la cantidad de momentos que todavía nos quedan por compartir.</p>
+    <p>Ojalá dentro de muchos años sigamos pensando que coincidir aquel día fue una de las mejores casualidades de nuestras vidas.</p>
+    <p class="firma">Te quiero mucho.<span>Emma</span></p>
+  </article>
+  <div class="down"><span>sigue bajando</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+</section>
+
+<!-- 4 · La frase -->
+<style>
+.frase{height:340svh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:grid;place-content:center;gap:clamp(2px,1.2vh,14px);text-align:center;padding:0 16px}
+.ln{margin:0;font-family:"Pinyon Script",cursive;font-size:clamp(40px,10vw,92px);line-height:1.2;opacity:0;clip-path:inset(-40% 100% -40% -6%);transition:clip-path 2s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.ln.on{opacity:1;clip-path:inset(-40% -6% -40% -6%)}
+.ln.last{color:#c0151f}
+.dots span{display:inline-block;animation:dot 1.4s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+.music{position:absolute;left:0;right:0;bottom:clamp(24px,7vh,64px);display:flex;justify-content:center;opacity:0;transition:opacity .8s;pointer-events:none}
+.music.show{opacity:1;pointer-events:auto}
+.eq{display:flex;align-items:center;gap:5px;font:italic 20px "Cormorant Garamond",serif;color:var(--soft)}
+.eq i{width:3px;height:18px;background:var(--ink);border-radius:2px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+.eq span{margin-left:8px}
+@keyframes eq{50%{transform:scaleY(.3)}}
+.play{display:none;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px #5a1410aa}
+.play:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.music.blocked .eq{display:none}.music.blocked .play{display:inline-flex}
+</style>
+<section class="frase" id="frase">
+  <div class="stick">
+    <p class="ln" data-at=".04">Pero ahora sí que sí…</p>
+    <p class="ln" data-at=".24">vas a tener que agarrarme</p>
+    <p class="ln" data-at=".44">muy fuerte de la mano</p>
+    <p class="ln last" data-at=".64">porque<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="music" id="music">
+      <div class="eq"><i></i><i></i><i></i><span>sube el volumen</span></div>
+      <button class="play" id="playBtn" type="button"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Dale al play</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · El rasca y los billetes -->
+<style>
+.rasca{display:grid;justify-items:center;gap:16px;text-align:center;padding-block:32px 64px}
+.msg{display:grid;place-items:center;min-height:clamp(72px,17vw,120px)}
+.msg>*{grid-area:1/1;margin:0;transition:opacity .9s,transform .9s}
+.msg .k{font:italic 22px "Cormorant Garamond",serif;color:var(--soft)}
+.msg h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(46px,12vw,84px);line-height:1.1;text-wrap:balance;opacity:0;transform:translateY(12px)}
+.rasca.rev .msg .k{opacity:0}.rasca.rev .msg h2{opacity:1;transform:none}
+.stack{position:relative;display:grid;gap:18px;width:min(100%,520px)}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,24%,124px);background:var(--paper);color:#2b1a17;border-radius:12px;text-align:left;box-shadow:0 0 0 1px var(--line),0 20px 36px -24px #5a1410aa;overflow:hidden}
+.tk::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#2e7d4f 0 33.3%,#fbf5ea 33.3% 66.6%,#c8402f 66.6%);z-index:1}
+.tk-main{position:relative;display:grid;gap:10px;padding:18px 16px 14px}
+.wm{position:absolute;right:6px;bottom:6px;width:62%;height:auto;aspect-ratio:200/92;color:#7a1f1a;opacity:.07;pointer-events:none}
+.tk-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #e5d9c6}
+.tk-top b{display:flex;align-items:center;gap:6px;font:italic 600 20px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.tk-top b svg{width:15px;height:15px}
+.tk-top span{font-size:13px;color:var(--muted);white-space:nowrap}
+.rt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.rt strong{display:block;font:600 clamp(28px,8vw,38px)/1 "Inter",sans-serif;letter-spacing:-.02em;color:#2b1a17}
+.rt small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.rt .r{text-align:right}
+.via{position:relative;border-top:2px dashed #cdbda6;min-width:20px}
+.via svg{position:absolute;left:50%;top:-12px;width:20px;height:20px;margin-left:-10px;transform:rotate(90deg);color:var(--ink)}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:0}
+.fs .w2{grid-column:span 2}
+.fs dt{font-size:13px;color:var(--muted)}
+.fs dd{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inc{display:flex;flex-wrap:wrap;gap:6px}
+.inc span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:#7a1f1a12;color:var(--ink);font-size:13px;font-weight:600;line-height:1.3}
+.inc svg{width:14px;height:14px;flex:none}
+.stub{position:relative;display:grid;justify-items:center;align-content:space-between;gap:6px;padding:16px 8px 12px;background:var(--ink);color:var(--bg);border-left:2px dashed #f6efe380;text-align:center}
+.stub::before{content:"";position:absolute;left:-11px;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.stub .city{font:400 clamp(30px,7.5vw,38px)/1 "Pinyon Script",cursive;color:#f0c870}
+.stub small{font-size:13px;opacity:.8}
+.stub .seat{display:block;font:600 26px/1 "Inter",sans-serif}
+.vbar{width:72%;height:30px;background:repeating-linear-gradient(90deg,var(--bg) 0 2px,transparent 2px 4px,var(--bg) 4px 5px,transparent 5px 8px,var(--bg) 8px 11px,transparent 11px 12px)}
+.note{grid-column:1/-1;position:relative;margin:0;padding:14px 18px 16px;border-top:2px dashed var(--line);background:#fbf4e8;text-align:center;font:italic 600 clamp(19px,4.8vw,22px)/1.3 "Cormorant Garamond",serif;color:var(--ink);text-wrap:balance}
+.note::before,.note::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.note::before{left:-10px}.note::after{right:-10px}
+#foil{position:absolute;inset:-6px;z-index:5;width:calc(100% + 12px);height:calc(100% + 12px);border-radius:16px;touch-action:pan-y;cursor:pointer;transition:opacity 1.1s;outline:none}
+#foil:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#foil.gone{opacity:0;pointer-events:none}
+.after{display:grid;gap:6px;justify-items:center;max-width:480px;margin-top:22px;opacity:0;transform:translateY(14px);transition:opacity 1s .5s,transform 1s .5s}
+.rasca.rev .after{opacity:1;transform:none}
+.after p{margin:0;font:22px/1.45 "Cormorant Garamond",serif}
+</style>
+<section class="band rasca" id="rasca">
+  <div class="msg"><p class="k">rasca con el dedo… y ten paciencia</p><h2>Nos vamos a Roma</h2></div>
+
+  <div class="stack" id="stack">
+    <article class="tk" aria-label="Billete de Ignacio">
+      <div class="tk-main">
+        <svg class="wm" aria-hidden="true"><use href="#colo"/></svg>
+        <div class="tk-top"><b><svg><use href="#logo"/></svg>Volo d'Amore</b><span>Billete</span></div>
+        <div class="rt">
+          <div><strong>ALC</strong><small>Alicante</small></div>
+          <span class="via"><svg><use href="#plane"/></svg></span>
+          <div class="r"><strong>FCO</strong><small>Roma</small></div>
+        </div>
+        <dl class="fs">
+          <div class="w2"><dt>Pasajero</dt><dd>IGNACIO</dd></div>
+          <div><dt>Vuelo</dt><dd>TQ 143</dd></div>
+          <div><dt>Fecha</dt><dd>PRONTO</dd></div>
+          <div><dt>Embarque</dt><dd>JUNTOS</dd></div>
+          <div><dt>Puerta</dt><dd>A1</dd></div>
+        </dl>
+        <div class="inc"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 días en Roma</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18V7M3 13h18v5M21 13a4 4 0 0 0-4-4h-6v4"/><circle cx="7" cy="11" r="2"/></svg>Vuelos y hotel incluidos</span></div>
+      </div>
+      <div class="stub"><span class="city">Roma</span><div><small>Asiento</small><span class="seat">1A</span></div><span class="vbar"></span></div>
+      <p class="note">«Cuando me recupere de la operación, nos vamos a Roma»</p>
+    </article>
+
+    <article class="tk" aria-label="Billete de Emma">
+      <div class="tk-main">
+        <svg class="wm" aria-hidden="true"><use href="#colo"/></svg>
+        <div class="tk-top"><b><svg><use href="#logo"/></svg>Volo d'Amore</b><span>Billete</span></div>
+        <div class="rt">
+          <div><strong>ALC</strong><small>Alicante</small></div>
+          <span class="via"><svg><use href="#plane"/></svg></span>
+          <div class="r"><strong>FCO</strong><small>Roma</small></div>
+        </div>
+        <dl class="fs">
+          <div class="w2"><dt>Pasajera</dt><dd>EMMA</dd></div>
+          <div><dt>Vuelo</dt><dd>TQ 143</dd></div>
+          <div><dt>Fecha</dt><dd>PRONTO</dd></div>
+          <div><dt>Embarque</dt><dd>JUNTOS</dd></div>
+          <div><dt>Puerta</dt><dd>A1</dd></div>
+        </dl>
+        <div class="inc"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 días en Roma</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18V7M3 13h18v5M21 13a4 4 0 0 0-4-4h-6v4"/><circle cx="7" cy="11" r="2"/></svg>Vuelos y hotel incluidos</span></div>
+      </div>
+      <div class="stub"><span class="city">Roma</span><div><small>Asiento</small><span class="seat">1B</span></div><span class="vbar"></span></div>
+      <p class="note">Prohibido soltarse de la mano durante el viaje</p>
+    </article>
+
+    <canvas id="foil" tabindex="0" aria-label="Lámina plateada para rascar. Pulsa Intro para descubrir el regalo."></canvas>
+  </div>
+
+  <div class="after"><p>Tú, yo, la Fontana di Trevi y todos los gelatos que nos quepan. Ve preparando la maleta.</p></div>
+</section>
+
+<!-- 6 · Roma a línea y ¿te apuntas? -->
+<style>
+.sky{display:block;width:100%;height:clamp(140px,24vw,300px);color:var(--ink);opacity:0;transform:translateY(30px);transition:opacity 1.8s .8s,transform 1.8s .8s}
+.sky.in{opacity:1;transform:none}
+.sky .s{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fin{text-align:center;padding:10px 16px 0;margin:0;font-family:"Pinyon Script",cursive;font-size:clamp(46px,11vw,64px);color:var(--ink);opacity:0;transition:opacity 1.5s 1.4s}
+.fin.in{opacity:1}
+.apuntas{display:grid;justify-items:center;gap:10px;text-align:center;padding-block:24px 80px;opacity:0;transition:opacity 1.5s 2s}
+.apuntas.in{opacity:1}
+.apuntas h2{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(56px,14vw,96px);line-height:1.1}
+.yn{position:relative;width:min(100%,440px);height:220px}
+.yn button{position:absolute;top:50%;min-width:110px;min-height:56px;padding:0 26px;border-radius:99px;font:700 22px/1 "Fredoka",system-ui,sans-serif;cursor:pointer;transform:translate(-50%,-50%);transition:left .28s cubic-bezier(.3,.7,.2,1),top .28s cubic-bezier(.3,.7,.2,1),transform .3s}
+.si{left:30%;border:0;background:var(--ink);color:var(--bg);box-shadow:0 12px 24px -12px #5a1410cc;z-index:2}
+.si:focus-visible,.no:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.no{left:70%;border:2px solid var(--ink);background:transparent;color:var(--ink);white-space:nowrap;touch-action:none}
+.yes{display:grid;gap:4px;justify-items:center}
+.yes[hidden]{display:none}
+.yes .t{margin:0;font-family:"Pinyon Script",cursive;font-size:clamp(44px,11vw,72px);line-height:1.1;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.yes .s2{margin:0;font:italic 24px "Cormorant Garamond",serif;color:var(--soft)}
+</style>
+<svg class="sky" id="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <pattern id="arch" x="150" width="26" height="44" patternUnits="userSpaceOnUse"><path class="s" d="M6 44V17a7 7 0 0 1 14 0v27"/></pattern>
+    <g id="pine" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M-2 72L1 10M2 72L4 12"/><path d="M-56 8c6-12 30-16 46-14 10-10 34-10 46-2 14 0 26 6 24 14-20 6-90 8-116 2z"/></g>
+  </defs>
+  <circle cx="1040" cy="92" r="30" fill="#efc9bd"/>
+  <g class="s">
+    <path d="M70 264c-10-30-10-80 0-110 10 30 10 80 0 110zM96 264c-8-24-8-62 0-88 8 26 8 64 0 88z"/>
+    <path d="M140 264V108l190-10v-8h100v28h48v22h70v124"/>
+    <path d="M140 132h400M140 176h400M140 220h400"/>
+    <path d="M690 264c-11-30-11-80 0-110 11 30 11 80 0 110zM712 264c-9-22-9-58 0-82 9 24 9 60 0 82z"/>
+    <path d="M790 264v-58h220v58M800 216h200"/>
+    <path d="M850 206v-40h100v40"/>
+    <path d="M846 168c0-52 26-76 54-76s54 24 54 76"/>
+    <path d="M892 94V72h16v22M888 74q12-16 24 0M900 58V44M895 50h10"/>
+    <path d="M800 206c0-18 12-26 20-26s20 8 20 26M960 206c0-18 12-26 20-26s20 8 20 26"/>
+    <path d="M1150 264c-11-30-11-80 0-110 11 30 11 80 0 110z"/>
+    <path d="M0 264h1200"/>
+    <path d="M812 216v40M836 216v40M860 216v40M884 216v40M916 216v40M940 216v40M964 216v40M988 216v40"/>
+  </g>
+  <rect x="146" y="132" width="394" height="132" fill="url(#arch)"/>
+  <use href="#pine" x="600" y="192"/><use href="#pine" x="1080" y="192"/><use href="#pine" x="30" y="198"/>
+</svg>
+<p class="fin" id="fin">Ti amo</p>
+
+<section class="band apuntas" id="apuntas">
+  <h2>¿Te apuntas?</h2>
+  <div class="yn" id="yn">
+    <button class="si" id="si" type="button">Sí</button>
+    <button class="no" id="no" type="button">No</button>
+  </div>
+  <div class="yes" id="yes" hidden><p class="t">¡Sabía que dirías que sí!</p><p class="s2">Roma, allá vamos.</p></div>
+</section>
+
+</div>
+
+<style>
+.snd{position:fixed;right:16px;bottom:16px;z-index:20;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:none;place-items:center;box-shadow:0 10px 24px -10px #5a1410cc;cursor:pointer}
+.snd.show{display:grid}
+.snd svg{width:20px;height:20px}
+.snd:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+</style>
+<button class="snd" id="snd" type="button" aria-label="Pausar la música"></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<audio id="au" src="estribillo.mp3" preload="auto"></audio>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const au = $('#au'), snd = $('#snd'), mu = $('#music'), rest = $('#rest');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
+/* sello de cera con borde irregular */
+(() => {
+  const pts = [];
+  for (let i = 0; i < 72; i++) {
+    const t = 2 * Math.PI * i / 72, r = 31.5 + 2.2 * Math.sin(7 * t) + 1.1 * Math.sin(13 * t + 1.3);
+    pts.push((36 + r * Math.cos(t)).toFixed(1) + ' ' + (36 + r * Math.sin(t)).toFixed(1));
+  }
+  $('#waxp').setAttribute('d', 'M' + pts.join(' L') + 'Z');
+})();
+
+/* ---------- audio ---------- */
+let hasAudio = !(au.error || au.networkState === 3), triggered = false, unlocked = false;
+au.addEventListener('error', () => { if (!swapped) hasAudio = false; });
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+function setSnd(on) { snd.innerHTML = on ? ICON_ON : ICON_OFF; snd.setAttribute('aria-label', on ? 'Pausar la música' : 'Poner la música'); }
+function unlock() {
+  if (!hasAudio || unlocked || triggered) return;
+  unlocked = true;
+  au.muted = true;
+  const p = au.play();
+  if (p && p.then) p.then(() => { if (!triggered) { au.pause(); try { au.currentTime = 0; } catch (e) {} } au.muted = false; }).catch(() => { au.muted = false; unlocked = false; });
+}
+/* precarga la canción entera en memoria: en el móvil, si se reproduce mientras aún se descarga, se corta */
+let swapped = false;
+(async () => {
+  try {
+    const r = await fetch(au.getAttribute('src'));
+    if (!r.ok) return;
+    const url = URL.createObjectURL(await r.blob());
+    if (triggered || !au.paused) return;
+    swapped = true;
+    au.src = url;
+    au.load();
+    hasAudio = true;
+  } catch (e) {}
+})();
+function playing() { mu.classList.remove('blocked'); snd.classList.add('show'); setSnd(true); }
+function startMusic() {
+  if (!hasAudio) return;
+  mu.classList.add('show');
+  try { au.muted = false; au.volume = 1; if (au.currentTime > 0.05) au.currentTime = 0; } catch (e) {}
+  au.play().then(playing).catch(() => mu.classList.add('blocked'));
+}
+$('#playBtn').addEventListener('click', () => { au.play().then(playing).catch(() => {}); });
+snd.addEventListener('click', () => {
+  if (au.paused) { au.play().then(() => setSnd(true)).catch(() => {}); } else { au.pause(); setSnd(false); }
+});
+au.addEventListener('ended', () => setSnd(false));
+
+/* ---------- partículas: confeti y fuegos artificiales ---------- */
+const fx = $('#fx'), fc = fx.getContext('2d');
+const P = [];
+let running = false, W = 0, H = 0;
+function size() { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; fx.width = W * dpr; fx.height = H * dpr; fc.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function loop() {
+  fc.clearRect(0, 0, W, H);
+  for (let i = P.length - 1; i >= 0; i--) {
+    const p = P[i];
+    p.life--;
+    if (p.kind === 'c') {
+      p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); fc.restore();
+    } else {
+      p.vx *= .975; p.vy = p.vy * .975 + .05; p.x += p.vx; p.y += p.vy;
+      fc.globalAlpha = Math.max(0, p.life / p.max);
+      fc.fillStyle = p.c; fc.beginPath(); fc.arc(p.x, p.y, p.s, 0, 7); fc.fill();
+      fc.globalAlpha = 1;
+    }
+    if (p.life <= 0 || p.y > H + 40) P.splice(i, 1);
+  }
+  if (P.length) requestAnimationFrame(loop); else { running = false; fc.clearRect(0, 0, W, H); }
+}
+function kick() { if (!running) { running = true; size(); requestAnimationFrame(loop); } }
+function confetti(y0) {
+  if (calm) return;
+  if (!running) size();
+  const cols = ['#7a1f1a', '#d9a441', '#e9b7a8', '#8f9c84', '#b9bec5', '#ffffff', '#4a0f0c'];
+  for (let i = 0; i < 170; i++) P.push({ kind: 'c', x: W / 2 + (Math.random() - .5) * W * .4, y: H * (y0 || .6), vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 6, s: Math.random() * 7 + 5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.random() * cols.length | 0], life: 260 });
+  kick();
+}
+function burst(x, y) {
+  const cols = [['#d9a441', '#f6dc8f'], ['#7a1f1a', '#c8402f'], ['#e9b7a8', '#ffffff'], ['#e0703a', '#ffd166']][Math.random() * 4 | 0];
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() * Math.PI * 2, sp = Math.random() * 4.5 + 1.5;
+    P.push({ kind: 's', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, s: Math.random() * 1.8 + 1.4, c: cols[i % 2], life: 70 + Math.random() * 30 | 0, max: 100 });
+  }
+  kick();
+}
+function fireworks(n) {
+  if (calm) return;
+  if (!running) size();
+  for (let i = 0; i < (n || 5); i++) setTimeout(() => burst(W * (.18 + Math.random() * .64), H * (.12 + Math.random() * .3)), i * 320);
+}
+
+/* ---------- letras recortadas ---------- */
+const ROW1 = [['F','#d9c6a5','#1d1b1b','Alfa Slab One'],['E','#c8202a','#ffffff','Abril Fatface'],['L','#f4ead6','#1d1b1b','Ultra'],['i','#ffffff','#e0559a','Playfair Display'],['Z','#f2c94c','#1d1b1b','Archivo Black']];
+const ROW2 = [['C','#8fd0cc','#1d1b1b','Abril Fatface'],['U','#fffdf8','#d4a017','Ultra',1],['M','#cfcac2','#1d1b1b','Alfa Slab One'],['P','#ffffff','#f2c94c','Ultra',1],['L','#e8dcc4','#1d1b1b','Archivo Black'],['E','#c8202a','#f4ead6','Ultra'],['A','#3a3836','#ffffff','Archivo Black'],['Ñ','#f4ead6','#1d1b1b','Playfair Display'],['O','#e9dcc0','#1d1b1b','Courier Prime'],['S','#f2a7c3','#ffffff','Abril Fatface',1]];
+const jit = () => (Math.random() * 7).toFixed(1);
+const torn = () => 'polygon(' + [jit()+'% '+jit()+'%', '50% '+jit()+'%', (100-jit())+'% '+jit()+'%', (100-jit())+'% 50%', (100-jit())+'% '+(100-jit())+'%', '50% '+(100-jit())+'%', jit()+'% '+(100-jit())+'%', jit()+'% 50%'].join(',') + ')';
+let li = 0;
+function fillRow(row, arr) {
+  row.innerHTML = arr.map(([ch, bg, fg, font, o]) => {
+    const r = ((Math.random() - .5) * 14).toFixed(1);
+    return '<span class="rw" style="--i:' + (li++) + '"><span class="rl' + (o ? ' o' : '') + '" style="--r:' + r + 'deg;background-color:' + bg + ';color:' + fg + ';font-family:\'' + font + '\',serif;clip-path:' + torn() + '">' + ch + '</span></span>';
+  }).join('');
+}
+const rrows = document.querySelectorAll('#ransom .row');
+fillRow(rrows[0], ROW1); fillRow(rrows[1], ROW2);
+document.querySelectorAll('.rw').forEach(w => w.addEventListener('click', () => { w.classList.add('wig'); setTimeout(() => w.classList.remove('wig'), 350); }));
+
+/* ---------- velas 2 y 6 que se convierten en globos ---------- */
+const bday = $('#bday'), scene = $('#scene'), cands = [...document.querySelectorAll('.cnd')], tip = $('#tip');
+let lit = cands.length;
+function blow() {
+  const c = cands.find(x => !x.classList.contains('out'));
+  if (!c) return;
+  c.classList.add('out');
+  unlock();
+  try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+  lit--;
+  if (lit === 1) tip.textContent = '¡una menos! falta la otra…';
+  if (!lit) {
+    tip.textContent = 'pide un deseo…';
+    setTimeout(() => {
+      scene.classList.add('morph');
+      setTimeout(() => {
+        $('#foilw').hidden = false; $('#anz').hidden = false;
+        bday.classList.add('done');
+        fireworks(6); setTimeout(() => confetti(.5), 500);
+      }, 450);
+    }, 900);
+  }
+}
+scene.addEventListener('click', blow);
+scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blow(); } });
+
+/* ---------- sobre ---------- */
+const env = $('#env');
+let opened = false;
+function openEnv() {
+  if (opened) return;
+  opened = true;
+  unlock();
+  env.classList.add('open');
+  setTimeout(() => { rest.hidden = false; requestAnimationFrame(() => $('#carta').scrollIntoView({ behavior: 'smooth' })); }, 1800);
+}
+env.addEventListener('click', openEnv);
+env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+/* ---------- frase con scroll ---------- */
+const fr = $('#frase'), lns = [...document.querySelectorAll('.ln')];
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  if (rest.hidden) return;
+  const span = fr.offsetHeight - innerHeight;
+  if (span <= 0) return;
+  const p = Math.min(1, Math.max(0, -fr.getBoundingClientRect().top / span));
+  lns.forEach(l => { if (p >= +l.dataset.at) l.classList.add('on'); });
+  if (p >= 0.8 && !triggered) { triggered = true; startMusic(); }
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+/* ---------- rasca plateado ---------- */
+const sec = $('#rasca'), cv = $('#foil'), cx = cv.getContext('2d', { willReadFrequently: true });
+const GOAL = 0.5;
+let started = false, done = false, last = null, moves = 0;
+function paint() {
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!w || !h) return;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.globalCompositeOperation = 'source-over';
+  const g = cx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#8e939a'); g.addColorStop(.25, '#cfd3d8'); g.addColorStop(.5, '#f4f5f7'); g.addColorStop(.75, '#c3c7cc'); g.addColorStop(1, '#8a8f96');
+  cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+  const hg = cx.createLinearGradient(0, h, w, 0);
+  hg.addColorStop(0, 'rgba(255,170,200,.18)'); hg.addColorStop(.35, 'rgba(170,220,255,.18)'); hg.addColorStop(.65, 'rgba(200,255,210,.16)'); hg.addColorStop(1, 'rgba(255,230,160,.18)');
+  cx.fillStyle = hg; cx.fillRect(0, 0, w, h);
+  cx.strokeStyle = 'rgba(60,65,72,.08)'; cx.lineWidth = 1;
+  for (let x = -h; x < w; x += 6) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x + h, h); cx.stroke(); }
+  for (let i = 0; i < w * h / 55; i++) { cx.fillStyle = 'rgba(255,255,255,' + (Math.random() * .5) + ')'; cx.fillRect(Math.random() * w, Math.random() * h, 1.3, 1.3); }
+  cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = 1;
+  cx.beginPath(); if (cx.roundRect) cx.roundRect(12, 12, w - 24, h - 24, 10); else cx.rect(12, 12, w - 24, h - 24); cx.stroke();
+  cx.fillStyle = '#3d4148'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.font = 'italic 500 ' + Math.round(Math.min(50, w / 7.5)) + 'px "Cormorant Garamond", Georgia, serif';
+  cx.fillText('Rasca aquí', w / 2, h / 2 - 12);
+  cx.font = '500 15px "Inter", system-ui, sans-serif';
+  cx.fillText('sin prisa, que hay premio', w / 2, h / 2 + 28);
+  cx.font = '22px serif';
+  cx.fillText('♥', w / 2, h / 2 - 62);
+}
+const ro = new ResizeObserver(() => { if (!started) paint(); });
+ro.observe(cv);
+if (document.fonts) document.fonts.ready.then(() => { if (!started) paint(); });
+
+function pos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function scratch(a, b) {
+  cx.globalCompositeOperation = 'destination-out';
+  cx.strokeStyle = '#000';
+  cx.lineWidth = Math.max(22, cv.clientWidth / 16);
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x + 0.01, b.y); cx.stroke();
+}
+function check() {
+  if (done) return;
+  const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+  let clear = 0, total = 0;
+  for (let i = 3; i < d.length; i += 4 * 23) { total++; if (d[i] < 40) clear++; }
+  if (total && clear / total > GOAL) reveal();
+}
+cv.addEventListener('pointerdown', e => { if (done) return; started = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} last = pos(e); scratch(last, last); });
+cv.addEventListener('pointermove', e => { if (!last || done) return; const p = pos(e); scratch(last, p); last = p; if (++moves % 14 === 0) check(); });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { if (last) { last = null; check(); } }));
+cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+
+function reveal() {
+  if (done) return;
+  done = true;
+  cv.classList.add('gone');
+  sec.classList.add('rev');
+  confetti();
+  try { if (navigator.vibrate) navigator.vibrate([60, 40, 140]); } catch (e) {}
+  $('#sky').classList.add('in');
+  $('#fin').classList.add('in');
+  $('#apuntas').classList.add('in');
+}
+
+/* ---------- ¿te apuntas? (el no se escapa) ---------- */
+const yn = $('#yn'), si = $('#si'), no = $('#no');
+const NO_TXT = ['No', '¿Seguro?', 'Piénsalo bien', 'Que no, que no', 'Imposible', 'Pulsa el sí'];
+let tries = 0;
+function flee(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  tries++;
+  no.textContent = NO_TXT[Math.min(tries, NO_TXT.length - 1)];
+  const cw = yn.clientWidth, ch = yn.clientHeight, bw = no.offsetWidth, bh = no.offsetHeight;
+  const yr = yn.getBoundingClientRect(), sr = si.getBoundingClientRect();
+  const sx = sr.left - yr.left - 16, sy = sr.top - yr.top - 16, sw = sr.width + 32, sh = sr.height + 32;
+  const cur = no.getBoundingClientRect(), curX = cur.left - yr.left, curY = cur.top - yr.top;
+  let x = 0, y = 0;
+  for (let k = 0; k < 40; k++) {
+    x = Math.random() * Math.max(1, cw - bw); y = Math.random() * Math.max(1, ch - bh);
+    const hitsSi = x < sx + sw && x + bw > sx && y < sy + sh && y + bh > sy;
+    const far = Math.hypot(x - curX, y - curY) > 70;
+    if (!hitsSi && far) break;
+  }
+  no.style.transform = 'none';
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+  si.style.transform = 'translate(-50%,-50%) scale(' + Math.min(1 + tries * .08, 1.45) + ')';
+}
+no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') flee(e); });
+no.addEventListener('pointerdown', flee);
+no.addEventListener('click', flee);
+si.addEventListener('click', () => {
+  yn.hidden = true;
+  $('#yes').hidden = false;
+  fireworks(8);
+  setTimeout(() => confetti(.55), 400);
+  try { if (navigator.vibrate) navigator.vibrate([80, 50, 80, 50, 200]); } catch (e) {}
+});
+}
+</script>
+</body>
+</html>
